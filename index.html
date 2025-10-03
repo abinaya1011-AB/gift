@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday GD 😘❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+      color: #fff;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                  url('https://www.vecteezy.com/free-videos/birthday-background.jpg');
+      background-size: 100% 100%;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    @keyframes gradientAnimation {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-top: 40px;
+      animation: fadeIn 2s ease-in-out;
+      padding: 0 10px;
+    }
+
+    h2 {
+      font-size: 1.4em;
+      margin: 10px 20px 30px 20px;
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 20px;
+      padding: 10px;
+    }
+
+    .photo-card {
+      text-align: center;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      transition: transform 0.4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+
+    .secret-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      color: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      z-index: 1000;
+      display: none;
+      max-width: 80%;
+      text-align: center;
+      animation: messagePop 0.5s ease-out;
+    }
+
+    @keyframes messagePop {
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.1); }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+
+    .secret-message .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .secret-message .balloon-inside {
+      position: absolute;
+      width: 30px;
+      height: 40px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff4d6d);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .secret-message .balloon-inside:nth-child(2) {
+      top: 20px;
+      left: 20px;
+      background: radial-gradient(circle at 30% 30%, #fff, #4ecdc4);
+    }
+
+    .secret-message .balloon-inside:nth-child(3) {
+      top: 20px;
+      right: 20px;
+      background: radial-gradient(circle at 30% 30%, #fff, #45b7d1);
+    }
+
+    .secret-message .balloon-inside:nth-child(4) {
+      bottom: 20px;
+      left: 20px;
+      background: radial-gradient(circle at 30% 30%, #fff, #96ceb4);
+    }
+
+    .secret-message .balloon-inside:hover {
+      transform: scale(1.2);
+    }
+
+    .balloon-blast {
+      position: fixed;
+      width: 30px;
+      height: 40px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff4d6d);
+      border-radius: 50%;
+      animation: blastAway 1.5s ease-out forwards;
+      z-index: 1001;
+      pointer-events: none;
+    }
+
+    @keyframes blastAway {
+      0% {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.5) rotate(180deg);
+        opacity: 0.8;
+      }
+      100% {
+        transform: scale(0) rotate(360deg) translateY(-200px);
+        opacity: 0;
+      }
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 1em;
+      font-style: italic;
+    }
+
+    /* Balloons */
+    .balloons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: auto;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 50px;
+      height: 70px;
+      background: radial-gradient(circle at 30% 30%, #fff, #ff4d6d);
+      border-radius: 50%;
+      animation: float 3s infinite ease-in;
+      cursor: pointer;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) rotate(0deg); }
+      to { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Background Effects */
+    .background-effects {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .floating-hearts {
+      position: absolute;
+      color: rgba(255, 182, 193, 0.6);
+      font-size: 20px;
+      animation: floatHearts 5s infinite linear;
+    }
+
+    @keyframes floatHearts {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .sparkles {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkle 1s infinite ease-in-out;
+    }
+
+    @keyframes sparkle {
+      0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .rainbow-border {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, 
+        #ff0000, #ff7f00, #ffff00, #00ff00, 
+        #0000ff, #4b0082, #9400d3, #ff0000);
+      background-size: 400% 400%;
+      animation: rainbowBorder 1s ease infinite;
+      z-index: -2;
+      opacity: 0.1;
+    }
+
+    @keyframes rainbowBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .pulse-effect {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      border: 2px solid rgba(255, 107, 107, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 0.5s infinite ease-out;
+      z-index: -1;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(2);
+        opacity: 0;
+      }
+    }
+
+    .floating-stars {
+      position: absolute;
+      color: #fff;
+      font-size: 16px;
+      animation: floatStars 6s infinite linear;
+    }
+
+    @keyframes floatStars {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Video section */
+    .video-section {
+      margin: 20px;
+    }
+
+    video {
+      width: 80%;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    footer {
+      margin: 30px 0;
+      font-size: 1em;
+      animation: fadeIn 6s ease-in-out;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+      h1 { font-size: 2em; margin-top: 30px; }
+      h2 { font-size: 1.2em; }
+      .gallery img { height: 220px; }
+      iframe, video { width: 90%; height: auto; }
+    }
+
+    iframe {
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 HAPPY BIRTHDAY GD 😘❤️🎉</h1>
+  <h2>Wishing you Endless Happiness on Your Special Day 💕</h2>
+
+  <!-- Video -->
+  <div class="video-section">
+    <h2>Special Birthday Video 💕😊🎥</h2>
+    <video controls>
+      <source src="my-birthday-videO" type="video/mp4">
+      <source src="my-birthday-video.webm" type="video/webm">
+      Your browser does not support video.
+    </video>
+  </div>
+
+  <!-- Photo Gallery -->
+  <h2>You are Always my favorite Person 😘💕</h2>
+  <div class="gallery">
+    
+    <div class="photo-card">
+      <img src="photo2.jpg" alt="Photo 2">
+      <div class="caption">My Happy Place 💕😊</div>
+    </div>
+    <div class="photo-card">
+      <img src="photo3.jpg" alt="Photo 3">
+      <div class="caption">caring + loyal = him ❤️</div>
+    </div>
+    <div class="photo-card">
+      <img src="photo4.jpg" alt="Photo 4">
+      <div class="caption">Love of My Life ❤️</div>
+    </div>
+    <div class="photo-card">
+      <img src="photo5.jpg" alt="Photo 5">
+      <div class="caption">Mine Always 💕</div>
+    </div>
+
+  </div>
+
+  <!-- Extra Audio -->
+  <h2>Play this 💕🎵</h2>
+  <audio controls>
+    <source src="birthday-music.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  
+
+  <!-- Hidden Background Music -->
+  <audio id="backgroundMusic" autoplay loop>
+    <source src="my-birthday-song.mp3" type="audio/mpeg">
+    <source src="my-birthday-song.wav" type="audio/wav">
+    <source src="my-birthday-song.ogg" type="audio/ogg">
+    Your browser does not support audio.
+  </audio>
+
+  <footer>Made with ❤️ just for you</footer>
+
+  <!-- Kitty Video Section -->
+  <div style="margin: 40px 20px; text-align: center;">
+    <h2>🐱 This is For You 💖😘🐱</h2>
+    <div style="width: 100%; max-width: 600px; margin: 20px auto;">
+      <video controls style="width: 100%; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);">
+        <source src="kitty-video.mp4" type="video/mp4">
+        <source src="kitty-video.webm" type="video/webm">
+        <div style="background: linear-gradient(135deg, #4ecdc4, #45b7d1); padding: 40px; border-radius: 20px; color: white; font-size: 1.2em;">
+          🐱 Add your cute kitty video here! 🐱<br>
+          <small style="font-size: 0.8em;">Replace with your kitty video file</small>
+        </div>
+      </video>
+    </div>
+  </div>
+
+  <!-- Secret Message Modal -->
+  <div class="secret-message" id="secretMessage">
+    <button class="close-btn" onclick="closeSecretMessage()">&times;</button>
+    <div class="balloon-inside" onclick="blastBalloon(this)"></div>
+    <div class="balloon-inside" onclick="blastBalloon(this)"></div>
+    <div class="balloon-inside" onclick="blastBalloon(this)"></div>
+    <h3 id="secretTitle">🎉 Secret Message! 🎉</h3>
+    <p id="secretText" style="display: none;">Click the balloons to reveal the secret message! 🎈</p>
+  </div>
+
+  <!-- Background Effects -->
+  <div class="rainbow-border"></div>
+  <div class="pulse-effect"></div>
+  <div class="background-effects" id="backgroundEffects"></div>
+  
+  <!-- Balloons Animation -->
+  <div class="balloons" id="balloons"></div>
+
+  <script>
+    const container = document.getElementById("balloons");
+    const backgroundEffects = document.getElementById("backgroundEffects");
+    
+    // Create floating hearts
+    function createFloatingHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("floating-hearts");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (10 + Math.random() * 10) + "s";
+      backgroundEffects.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 20000);
+    }
+    
+    // Create sparkles
+    function createSparkle() {
+      const sparkle = document.createElement("div");
+      sparkle.classList.add("sparkles");
+      sparkle.style.left = Math.random() * 100 + "vw";
+      sparkle.style.top = Math.random() * 100 + "vh";
+      sparkle.style.animationDelay = Math.random() * 3 + "s";
+      backgroundEffects.appendChild(sparkle);
+      
+      setTimeout(() => sparkle.remove(), 3000);
+    }
+    
+    // Create floating stars
+    function createFloatingStar() {
+      const star = document.createElement("div");
+      star.classList.add("floating-stars");
+      star.innerHTML = "✨";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.animationDuration = (15 + Math.random() * 10) + "s";
+      backgroundEffects.appendChild(star);
+      
+      setTimeout(() => star.remove(), 25000);
+    }
+    
+    // Start background effects (FAST!)
+    setInterval(createFloatingHeart, 500);
+    setInterval(createSparkle, 100);
+    setInterval(createFloatingStar, 800);
+    
+    const messages = [
+      "🎂 You are my happiness!",
+      "💖 Stay blessed always!",
+      "🌟 Shine like a star forever!",
+      "😘 You are my favorite person!",
+      "🎉 Happy Birthday once again!"
+    ];
+
+    // Secret messages for photos
+    const secretMessages = [
+      {
+        title: "🎂 Photo Secret! 🎂",
+        text: "you are my forever headache, but also my daily dose of happy pills 💖"
+      },
+      {
+        title: "💕 Photo Secret! 💕", 
+        text: "Every time I see this photo, I'm reminded of how special you are!💕"
+      },
+      {
+        title: "🌟 Photo Secret! 🌟",
+        text: "I know what true love is because of u 😘"
+      },
+      {
+        title: "🎈 Photo Secret! 🎈",
+        text: "I'm so lucky to have found my soulmate in you 💕"
+      },
+      {
+        title: "🎁 Photo Secret! 🎁",
+        text: "I'm thankful everyday that God gave me the best gift....You, My Secret Blessing 🌟"
+      }
+    ];
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = `hsl(${Math.random()*360}, 70%, 60%)`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+      // Add click event for secret message
+      balloon.addEventListener("click", () => {
+        alert(messages[Math.floor(Math.random()*messages.length)]);
+      });
+
+      container.appendChild(balloon);
+
+      setTimeout(() => { balloon.remove(); }, 10000);
+    }
+
+    // Secret message functions
+    function showSecretMessage(photoIndex) {
+      const message = secretMessages[photoIndex];
+      document.getElementById("secretTitle").textContent = message.title;
+      document.getElementById("secretText").textContent = message.text;
+      document.getElementById("secretText").style.display = "none";
+      document.getElementById("secretMessage").style.display = "block";
+      
+      // Reset blasted count and balloon states
+      blastedCount = 0;
+      const balloons = document.querySelectorAll(".balloon-inside");
+      balloons.forEach(balloon => {
+        balloon.style.opacity = "1";
+        balloon.style.pointerEvents = "auto";
+      });
+    }
+
+    function closeSecretMessage() {
+      document.getElementById("secretMessage").style.display = "none";
+    }
+
+    // Track blasted balloons
+    let blastedCount = 0;
+
+    // Balloon blasting function
+    function blastBalloon(balloon) {
+      const rect = balloon.getBoundingClientRect();
+      const blastBalloon = document.createElement("div");
+      blastBalloon.classList.add("balloon-blast");
+      blastBalloon.style.left = rect.left + "px";
+      blastBalloon.style.top = rect.top + "px";
+      blastBalloon.style.background = balloon.style.background || "radial-gradient(circle at 30% 30%, #fff, #ff4d6d)";
+      
+      document.body.appendChild(blastBalloon);
+      
+      // Hide the original balloon
+      balloon.style.opacity = "0";
+      balloon.style.pointerEvents = "none";
+      
+      // Count blasted balloons
+      blastedCount++;
+      
+      // Show message when all balloons are blasted
+      if (blastedCount >= 3) {
+        setTimeout(() => {
+          document.getElementById("secretText").style.display = "block";
+          document.getElementById("secretText").style.animation = "fadeIn 0.5s ease-in-out";
+        }, 500);
+      }
+      
+      // Remove the blast balloon after animation
+      setTimeout(() => {
+        blastBalloon.remove();
+      }, 1500);
+    }
+
+    // Add click listeners to photos
+    document.addEventListener("DOMContentLoaded", function() {
+      const photos = document.querySelectorAll(".gallery img");
+      photos.forEach((photo, index) => {
+        photo.addEventListener("click", () => {
+          showSecretMessage(index);
+        });
+      });
+    });
+
+    setInterval(createBalloon, 200);
+    
+    // Auto-play background music
+    document.addEventListener('DOMContentLoaded', function() {
+      const backgroundMusic = document.getElementById('backgroundMusic');
+      
+      // Create music control button
+      createMusicControlButton();
+      
+      // Try to play music automatically
+      backgroundMusic.play().catch(function(error) {
+        console.log('Auto-play was prevented:', error);
+      });
+      
+      // Add click anywhere to play music
+      document.addEventListener('click', function() {
+        backgroundMusic.play().catch(function(error) {
+          console.log('Play failed:', error);
+        });
+      });
+    });
+    
+    function createMusicControlButton() {
+      const musicButton = document.createElement('button');
+      musicButton.id = 'musicControlButton';
+      musicButton.innerHTML = '🎵';
+      musicButton.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        width: 60px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.3s ease;
+      `;
+      
+      musicButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        console.log('Music paused state:', backgroundMusic.paused);
+        
+        if (backgroundMusic.paused) {
+          backgroundMusic.play().then(() => {
+            musicButton.innerHTML = '⏸️';
+            musicButton.style.background = 'linear-gradient(45deg, #4ecdc4, #45b7d1)';
+            console.log('Music started');
+          }).catch(error => {
+            console.log('Play failed:', error);
+          });
+        } else {
+          backgroundMusic.pause();
+          musicButton.innerHTML = '🎵';
+          musicButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ff8e8e)';
+          console.log('Music paused');
+        }
+      });
+      
+      musicButton.addEventListener('mouseenter', function() {
+        this.style.transform = 'scale(1.1)';
+      });
+      
+      musicButton.addEventListener('mouseleave', function() {
+        this.style.transform = 'scale(1)';
+      });
+      
+      document.body.appendChild(musicButton);
+      
+      // Update button state based on music status
+      const backgroundMusic = document.getElementById('backgroundMusic');
+      backgroundMusic.addEventListener('play', function() {
+        musicButton.innerHTML = '⏸️';
+        musicButton.style.background = 'linear-gradient(45deg, #4ecdc4, #45b7d1)';
+      });
+      
+      backgroundMusic.addEventListener('pause', function() {
+        musicButton.innerHTML = '🎵';
+        musicButton.style.background = 'linear-gradient(45deg, #ff6b6b, #ff8e8e)';
+      });
+    }
+    
+    function showPlayButton() {
+      const playButton = document.createElement('button');
+      playButton.innerHTML = '🎵 Play Birthday Music 🎵';
+      playButton.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+        color: white;
+        border: none;
+        padding: 15px 20px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 1000;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      `;
+      
+      playButton.addEventListener('click', function() {
+        document.getElementById('backgroundMusic').play();
+        playButton.remove();
+      });
+      
+      document.body.appendChild(playButton);
+    }
+  </script>
+
+</body>
+</html>
